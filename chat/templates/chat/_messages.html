@@ -1,0 +1,8 @@
+{% for m in room.messages.all %}
+<div class="msg">
+<div class="meta">{{ m.user.username }} · {{ m.created|date:"H:i Y/m/d" }}</div>
+<div>{{ m.content|linebreaksbr }}</div>
+</div>
+{% empty %}
+<p>هنوز پیامی نیست. اولی باش 😉</p>
+{% endfor %}

@@ -1,0 +1,28 @@
+{% extends "chat/base.html" %}
+{% block content %}
+<h2>گروه‌ها</h2>
+<ul>
+{% for r in rooms %}
+<li>
+<a href="/rooms/{{ r.slug }}/">{{ r.name }}</a>
+<small> — فقط اعضا پیام‌ها را می‌بینند</small>
+</li>
+{% empty %}
+<li>هنوز گروهی ساخته نشده.</li>
+{% endfor %}
+</ul>
+<hr>
+<h3>ساخت گروه جدید</h3>
+<form action="/rooms/create/" method="post" class="field" style="flex-direction:column;gap:10px;max-width:420px;">
+{% csrf_token %}
+{{ form.name }}
+{{ form.password }}
+<button class="btn">+ ساخت گروه</button>
+</form>
+<hr>
+<h3>ورود به گروه</h3>
+<form method="get" action="" onsubmit="event.preventDefault(); const g=this.querySelector('[name=username]').value; if(g){window.location='/rooms/'+g.replaceAll(' ','-').toLowerCase()+'/join/';}">
+{{ join_form.username }}
+<button class="btn secondary" type="submit">رفتن به صفحهٔ ورود گروه</button>
+</form>
+{% endblock %}

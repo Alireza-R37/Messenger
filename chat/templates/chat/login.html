@@ -1,0 +1,9 @@
+{% extends "chat/base.html" %}
+{% block content %}
+<h2>ورود</h2>
+<form method="post" class="field" style="flex-direction:column; gap:12px;">
+{% csrf_token %}
+{{ form.as_p }}
+<button class="btn">ورود</button>
+</form>
+{% endblock %}

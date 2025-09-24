@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Messenger</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/htmx.org@1.9.12"></script>
+<style>
+body{font-family:Vazirmatn, sans-serif; background:#fafafa; margin:0}
+.container{max-width:800px; margin:40px auto; background:#fff; padding:20px; border-radius:16px; box-shadow:0 10px 25px rgba(0,0,0,.05)}
+a{color:#0b6}
+input, textarea, button{font:inherit}
+.btn{background:#0b6;color:#fff;border:none;border-radius:10px;padding:8px 14px;cursor:pointer}
+.btn.secondary{background:#555}
+.field{display:flex; gap:8px}
+.msg{background:#f5f5f5;border-radius:12px;padding:10px 12px;margin:6px 0}
+.meta{font-size:12px;color:#777;margin-bottom:6px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<strong><a href="/">Messenger</a></strong>
+{% if request.user.is_authenticated %}
+<span>سلام، {{ request.user.username }} | <form action="/logout/" method="post" style="display:inline;" id="logout-form">{% csrf_token %}<button class="btn secondary" style="padding:4px 8px;">خروج</button></form></span>
+{% else %}
+<span><a href="/login/">ورود</a> | <a href="/signup/">ثبت‌نام</a></span>
+{% endif %}
+</header>
+{% block content %}{% endblock %}
+</div>
+</body>
+</html>

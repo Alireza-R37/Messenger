@@ -1,0 +1,16 @@
+{% extends "chat/base.html" %}
+{% block content %}
+<h2>ورود به گروه: {{ room.name }}</h2>
+<form method="post" style="display:flex;flex-direction:column;gap:12px;max-width:420px;">
+{% csrf_token %}
+<label>نام گروه (Username)
+{{ form.username }}
+</label>
+<label>پسورد
+{{ form.password }}
+</label>
+<button class="btn">ورود</button>
+<p class="meta">برای این گروه، نام کاربری = <strong>{{ room.name }}</strong> است.</p>
+{% for m in messages %}<div class="msg">{{ m }}</div>{% endfor %}
+</form>
+{% endblock %}

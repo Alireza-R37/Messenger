@@ -1,0 +1,14 @@
+{% extends "chat/base.html" %}
+{% block content %}
+<h2># {{ room.name }}</h2>
+<div id="messages"
+hx-get="/rooms/{{ room.slug }}/messages/"
+hx-trigger="load, every 2s"
+hx-swap="innerHTML">
+</div>
+<form action="/rooms/{{ room.slug }}/send/" method="post" hx-post="/rooms/{{ room.slug }}/send/" hx-target="#messages" hx-swap="innerHTML">
+{% csrf_token %}
+{{ form.content }}
+<button class="btn">ارسال</button>
+</form>
+{% endblock %}
